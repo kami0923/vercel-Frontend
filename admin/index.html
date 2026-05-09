@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Allama Iqbal Public Model School</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#0d6e3a;--green-dark:#094d29;--green-mid:#1a8f4e;--green-light:#e8f5ee;--green-xl:#f2faf5;
+  --gold:#c49a1a;--gold-light:#fdf6dc;--navy:#0c1f3f;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;
+  --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;
+  --rose:#dc2626;--rose-light:#fef2f2;--blue:#2563eb;--blue-light:#eff6ff;
+  --sidebar-w:240px;--radius:10px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--gray-100);color:var(--gray-700);min-height:100vh;display:flex}
+
+/* ── LOGIN SCREEN ── */
+#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,var(--green-dark),var(--green-mid));display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem}
+.login-card{background:#fff;border-radius:16px;padding:2.5rem;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.login-card .logo{text-align:center;margin-bottom:1.5rem}
+.login-card .logo .emblem{width:60px;height:60px;background:var(--green);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 0.75rem;font-weight:700}
+.login-card h2{font-size:1.3rem;color:var(--gray-800);text-align:center;margin-bottom:0.25rem}
+.login-card p{font-size:0.82rem;color:var(--gray-500);text-align:center;margin-bottom:1.5rem}
+.l-fg{margin-bottom:1rem}
+.l-fg label{display:block;font-size:0.82rem;font-weight:600;color:var(--gray-700);margin-bottom:5px}
+.l-fg input{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:0.9rem;font-family:inherit;transition:all 0.2s}
+.l-fg input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(13,110,58,0.1)}
+.l-btn{width:100%;padding:13px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.2s}
+.l-btn:hover{background:var(--green-dark)}
+.l-btn:disabled{opacity:0.65;cursor:not-allowed}
+.l-err{color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 12px;font-size:0.82rem;margin-bottom:1rem;display:none}
+.l-err.show{display:block}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar-w);background:var(--navy);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform 0.3s}
+.sb-header{padding:1.25rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sb-logo{display:flex;align-items:center;gap:10px}
+.sb-logo .em{width:36px;height:36px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;flex-shrink:0}
+.sb-logo span{color:#fff;font-weight:700;font-size:0.82rem;line-height:1.3}
+.sb-nav{flex:1;padding:1rem 0;overflow-y:auto}
+.sb-section{padding:0.35rem 1.25rem;font-size:0.67rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:0.5rem}
+.sb-link{display:flex;align-items:center;gap:10px;padding:10px 1.5rem;color:rgba(255,255,255,0.65);font-size:0.86rem;font-weight:500;cursor:pointer;transition:all 0.2s;position:relative;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+.sb-link:hover{background:rgba(255,255,255,0.08);color:#fff}
+.sb-link.active{background:rgba(13,110,58,0.35);color:#fff}
+.sb-link.active::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:3px;background:var(--green-mid);border-radius:0 4px 4px 0}
+.sb-link .icon{font-size:1rem;width:20px;text-align:center}
+.badge{background:var(--rose);color:#fff;font-size:0.65rem;font-weight:700;padding:2px 6px;border-radius:100px;margin-left:auto}
+.sb-footer{padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,0.08)}
+.sb-user{display:flex;align-items:center;gap:8px;margin-bottom:0.75rem}
+.sb-avatar{width:34px;height:34px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.85rem;flex-shrink:0}
+.sb-user-info strong{display:block;color:#fff;font-size:0.82rem}
+.sb-user-info span{color:rgba(255,255,255,0.5);font-size:0.72rem}
+.btn-logout-sb{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.5);font-size:0.82rem;cursor:pointer;background:none;border:none;font-family:inherit;transition:color 0.2s;padding:0}
+.btn-logout-sb:hover{color:#fff}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid var(--gray-200);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:1rem;font-weight:700;color:var(--gray-800)}
+.topbar-right{display:flex;align-items:center;gap:1rem}
+.notif{position:relative;cursor:pointer}
+.notif-dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--rose);border-radius:50%;border:2px solid #fff}
+.content{padding:2rem;flex:1}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── STAT CARDS ── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem}
+.stat-card{background:#fff;border-radius:var(--radius);padding:1.25rem;border:1px solid var(--gray-200);position:relative;overflow:hidden;transition:box-shadow 0.2s}
+.stat-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:2px}
+.sc-green::before{background:var(--green)}
+.sc-blue::before{background:var(--blue)}
+.sc-gold::before{background:var(--gold)}
+.sc-rose::before{background:var(--rose)}
+.sc-navy::before{background:var(--navy)}
+.stat-num{font-size:2rem;font-weight:700;color:var(--gray-800);line-height:1}
+.stat-label{font-size:0.78rem;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
+.stat-sub{font-size:0.75rem;color:var(--green);margin-top:6px;font-weight:600}
+.stat-icon{position:absolute;top:1rem;right:1rem;font-size:1.6rem;opacity:0.15}
+
+/* ── TABLE ── */
+.table-card{background:#fff;border-radius:var(--radius);border:1px solid var(--gray-200);overflow:hidden;margin-bottom:1.5rem}
+.table-header{padding:1rem 1.5rem;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem}
+.table-header h3{font-size:0.95rem;font-weight:700;color:var(--gray-800)}
+.search-bar{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap}
+.search-bar input{padding:7px 12px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:0.83rem;font-family:inherit;min-width:180px}
+.search-bar input:focus{outline:none;border-color:var(--green)}
+.search-bar select{padding:7px 10px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:0.83rem;font-family:inherit;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:0.84rem;min-width:600px}
+th{background:var(--gray-50);padding:10px 16px;text-align:left;font-weight:600;color:var(--gray-600);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--gray-200)}
+td{padding:10px 16px;border-bottom:1px solid var(--gray-100);color:var(--gray-700);vertical-align:middle}
+tr:last-child td{border:none}
+tr:hover td{background:var(--gray-50)}
+.tbl-wrap{overflow-x:auto}
+.action-btn{padding:5px 12px;border-radius:6px;font-size:0.75rem;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all 0.2s}
+.ab-view{background:var(--blue-light);color:var(--blue)}
+.ab-view:hover{background:#dbeafe}
+.ab-reply{background:var(--green-light);color:var(--green)}
+.ab-reply:hover{background:#c6e6d2}
+.ab-del{background:var(--rose-light);color:var(--rose)}
+.ab-del:hover{background:#fecaca}
+.ab-toggle{background:var(--gray-100);color:var(--gray-600)}
+.ab-toggle:hover{background:var(--gray-200)}
+
+/* ── STATUS BADGES ── */
+.status{display:inline-block;padding:3px 10px;border-radius:100px;font-size:0.72rem;font-weight:700}
+.s-pending{background:#fef3c7;color:#92400e}
+.s-review{background:#dbeafe;color:#1e40af}
+.s-accepted{background:#d1fae5;color:#065f46}
+.s-rejected{background:#fee2e2;color:#7f1d1d}
+.s-waitlisted{background:#ede9fe;color:#4c1d95}
+.s-new{background:#fef3c7;color:#92400e}
+.s-read{background:#f3f4f6;color:#374151}
+.s-replied{background:#d1fae5;color:#065f46}
+.s-closed{background:#f3f4f6;color:#6b7280}
+.unread-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:6px;flex-shrink:0}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1.5rem;border-top:1px solid var(--gray-100);font-size:0.82rem;color:var(--gray-500)}
+.pg-btns{display:flex;gap:0.5rem}
+.pg-btn{padding:5px 12px;border:1.5px solid var(--gray-200);background:#fff;border-radius:6px;font-family:inherit;font-size:0.82rem;cursor:pointer;transition:all 0.2s}
+.pg-btn:hover{border-color:var(--green);color:var(--green)}
+.pg-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.pg-btn:disabled{opacity:0.4;cursor:not-allowed}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;display:none}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:700px;box-shadow:0 20px 60px rgba(0,0,0,0.2);margin:auto}
+.modal-head{padding:1.25rem 1.5rem;border-bottom:1px solid var(--gray-200);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:1rem;font-weight:700;color:var(--gray-800)}
+.modal-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--gray-400);padding:4px;line-height:1}
+.modal-close:hover{color:var(--gray-700)}
+.modal-body{padding:1.5rem;max-height:75vh;overflow-y:auto}
+.modal-footer{padding:1rem 1.5rem;border-top:1px solid var(--gray-200);display:flex;gap:0.75rem;justify-content:flex-end;flex-wrap:wrap}
+
+/* ── DETAIL VIEW ── */
+.detail-section{margin-bottom:1.5rem}
+.detail-section h4{font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--gray-400);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--gray-100)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.di label{font-size:0.72rem;font-weight:600;color:var(--gray-400);display:block;margin-bottom:2px}
+.di span{font-size:0.88rem;color:var(--gray-700)}
+.reply-box{background:var(--gray-50);border-radius:10px;padding:1rem 1.25rem;margin-bottom:0.75rem;border-left:3px solid var(--green)}
+.rb-meta{font-size:0.72rem;color:var(--gray-400);margin-bottom:0.4rem;display:flex;justify-content:space-between;align-items:center}
+.rb-text{font-size:0.88rem;color:var(--gray-700);line-height:1.6}
+.email-pill{display:inline-flex;align-items:center;gap:3px;font-size:0.68rem;background:var(--green-light);color:var(--green);padding:2px 7px;border-radius:100px}
+
+/* ── REPLY FORM ── */
+.reply-form{background:var(--green-xl);border:1px solid #c8e8d5;border-radius:var(--radius);padding:1.25rem;margin-top:1rem}
+.reply-form h4{font-size:0.88rem;font-weight:700;color:var(--green-dark);margin-bottom:0.75rem}
+.rf-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;align-items:center}
+.rf-row select,.rf-row label{font-size:0.82rem}
+.rf-row select{padding:7px 10px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:inherit}
+.rf-row .chk-label{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--gray-700);font-weight:500}
+.rf-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--green)}
+.reply-textarea{width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:inherit;font-size:0.88rem;resize:vertical;min-height:100px;color:var(--gray-800)}
+.reply-textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(13,110,58,0.1)}
+.btn-send{background:var(--green);color:#fff;padding:9px 22px;border-radius:8px;border:none;font-weight:600;font-family:inherit;font-size:0.88rem;cursor:pointer;transition:all 0.2s}
+.btn-send:hover{background:var(--green-dark)}
+.btn-send:disabled{opacity:0.6;cursor:not-allowed}
+.btn-sec{background:var(--gray-100);color:var(--gray-700);padding:9px 18px;border-radius:8px;border:1px solid var(--gray-200);font-weight:600;font-family:inherit;font-size:0.88rem;cursor:pointer}
+.btn-sec:hover{background:var(--gray-200)}
+.btn-danger{background:var(--rose);color:#fff;padding:9px 18px;border-radius:8px;border:none;font-weight:600;font-family:inherit;font-size:0.88rem;cursor:pointer}
+.btn-danger:hover{background:#b91c1c}
+
+/* ── ALERTS ── */
+.alert{padding:10px 14px;border-radius:8px;font-size:0.84rem;font-weight:500;display:none;margin-bottom:0.75rem}
+.alert.success{background:var(--green-light);border:1px solid #86efac;color:#14532d}
+.alert.error{background:var(--rose-light);border:1px solid #fecaca;color:#7f1d1d}
+.alert.show{display:block}
+
+/* ── EMPTY ── */
+.empty-state{text-align:center;padding:3rem;color:var(--gray-400)}
+.empty-state .ei{font-size:3rem;margin-bottom:0.75rem}
+.empty-state h4{color:var(--gray-600);font-size:0.95rem;margin-bottom:0.4rem}
+
+/* ── RECENT LIST ── */
+.recent-list{display:flex;flex-direction:column;gap:0}
+.rl-item{display:flex;align-items:center;gap:1rem;padding:0.85rem 1.5rem;border-bottom:1px solid var(--gray-100);cursor:pointer;transition:background 0.15s}
+.rl-item:hover{background:var(--gray-50)}
+.rl-item:last-child{border:none}
+.rl-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.85rem;flex-shrink:0}
+.rl-info{flex:1;min-width:0}
+.rl-name{font-weight:600;color:var(--gray-800);font-size:0.88rem;display:flex;align-items:center;gap:6px}
+.rl-sub{font-size:0.75rem;color:var(--gray-400);margin-top:2px}
+.rl-right{text-align:right;flex-shrink:0}
+.rl-date{font-size:0.72rem;color:var(--gray-400)}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:none}
+  .main{margin-left:0}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .modal{max-width:100%;margin:0}
+  .modal-overlay{padding:0;align-items:flex-end}
+  .modal{border-radius:14px 14px 0 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     ADMIN LOGIN SCREEN
+══════════════════════════════════════════════════ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="logo">
+      <div class="emblem">A</div>
+      <h2>Admin Panel</h2>
+      <p>Allama Iqbal Public Model School</p>
+    </div>
+    <div class="l-err" id="loginErr"></div>
+    <form onsubmit="adminLogin(event)">
+      <div class="l-fg"><label>Admin Email</label><input type="email" id="adminEmail" placeholder="admin@aipms.edu.pk" required></div>
+      <div class="l-fg"><label>Password</label><input type="password" id="adminPw" placeholder="Enter admin password" required></div>
+      <button type="submit" class="l-btn" id="loginBtn">Login to Admin Panel</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem;font-size:0.78rem;color:#6b7280"><a href="/" style="color:var(--green)">← Back to website</a></p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════════════════ -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">
+      <div class="em">A</div>
+      <span>AIPMS<br>Admin Panel</span>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Main</div>
+    <button class="sb-link active" onclick="showPage('dashboard',this)"><span class="icon">📊</span>Dashboard</button>
+    <div class="sb-section">Applications</div>
+    <button class="sb-link" onclick="showPage('admissions',this)"><span class="icon">📝</span>All Applications<span class="badge" id="unreadBadge" style="display:none">0</span></button>
+    <div class="sb-section">Communication</div>
+    <button class="sb-link" onclick="showPage('messages',this)"><span class="icon">💬</span>Contact Messages<span class="badge" id="msgBadge" style="display:none">0</span></button>
+    <div class="sb-section">Users</div>
+    <button class="sb-link" onclick="showPage('users',this)"><span class="icon">👥</span>Registered Users</button>
+  </nav>
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar">A</div>
+      <div class="sb-user-info">
+        <strong id="sbName">Admin</strong>
+        <span>Administrator</span>
+      </div>
+    </div>
+    <button class="btn-logout-sb" onclick="adminLogout()">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════ -->
+<div class="main" id="mainContent" style="display:none">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:1rem">
+      <button onclick="toggleSidebar()" style="background:none;border:none;cursor:pointer;font-size:1.2rem;display:none" id="menuBtn">☰</button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <span style="font-size:0.82rem;color:var(--gray-500)" id="serverTime"></span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="dashboardPage">
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card sc-green"><div class="stat-icon">📝</div><div class="stat-num" id="st-total">—</div><div class="stat-label">Total Applications</div><div class="stat-sub" id="st-unread">Loading...</div></div>
+        <div class="stat-card sc-gold"><div class="stat-icon">⏳</div><div class="stat-num" id="st-pending">—</div><div class="stat-label">Pending</div></div>
+        <div class="stat-card sc-blue"><div class="stat-icon">✅</div><div class="stat-num" id="st-accepted">—</div><div class="stat-label">Accepted</div></div>
+        <div class="stat-card sc-rose"><div class="stat-icon">❌</div><div class="stat-num" id="st-rejected">—</div><div class="stat-label">Rejected</div></div>
+        <div class="stat-card sc-navy"><div class="stat-icon">💬</div><div class="stat-num" id="st-msgs">—</div><div class="stat-label">Messages<br><small id="st-msgUnread" style="font-size:0.7rem;color:var(--rose)"></small></div></div>
+        <div class="stat-card sc-green"><div class="stat-icon">👥</div><div class="stat-num" id="st-users">—</div><div class="stat-label">Registered Users</div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-header"><h3>Recent Applications</h3><button class="action-btn ab-view" onclick="showPage('admissions',document.querySelector('.sb-link:nth-child(4)'))">View All →</button></div>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+    </div>
+
+    <!-- ── ADMISSIONS ── -->
+    <div class="page" id="admissionsPage">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>All Applications</h3>
+          <div class="search-bar">
+            <input type="text" id="admSearch" placeholder="Search name, ID, phone..." oninput="debounce(loadAdmissions,400)()">
+            <select id="admStatus" onchange="loadAdmissions()">
+              <option value="">All Status</option>
+              <option>Pending</option>
+              <option>Under Review</option>
+              <option>Accepted</option>
+              <option>Rejected</option>
+              <option>Waitlisted</option>
+            </select>
+            <select id="admClass" onchange="loadAdmissions()">
+              <option value="">All Classes</option>
+              <option>Nursery</option><option>Kindergarten (KG)</option><option>Prep / Katchi</option>
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+              <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+              <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+              <option>Class 10 (Matric)</option>
+            </select>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>App ID</th><th>Student</th><th>Class</th><th>Contact</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="admTable"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="admPagination"></div>
+      </div>
+    </div>
+
+    <!-- ── MESSAGES ── -->
+    <div class="page" id="messagesPage">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Contact Messages</h3>
+          <div class="search-bar">
+            <input type="text" id="msgSearch" placeholder="Search name, email..." oninput="debounce(loadMessages,400)()">
+            <select id="msgStatus" onchange="loadMessages()">
+              <option value="">All Status</option>
+              <option>New</option><option>Read</option><option>Replied</option><option>Closed</option>
+            </select>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Contact</th><th>Subject</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="msgTable"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="msgPagination"></div>
+      </div>
+    </div>
+
+    <!-- ── USERS ── -->
+    <div class="page" id="usersPage">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Registered Users</h3>
+          <div class="search-bar">
+            <input type="text" id="usrSearch" placeholder="Search name or email..." oninput="debounce(loadUsers,400)()">
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Application</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="userTable"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="usrPagination"></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ══════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════ -->
+<!-- Admission Detail Modal -->
+<div class="modal-overlay" id="admModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="admModalTitle">Application Detail</h3>
+      <button class="modal-close" onclick="closeModal('admModal')">✕</button>
+    </div>
+    <div class="modal-body" id="admModalBody"></div>
+    <div class="modal-footer" id="admModalFooter"></div>
+  </div>
+</div>
+
+<!-- Message Detail Modal -->
+<div class="modal-overlay" id="msgModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="msgModalTitle">Message Detail</h3>
+      <button class="modal-close" onclick="closeModal('msgModal')">✕</button>
+    </div>
+    <div class="modal-body" id="msgModalBody"></div>
+    <div class="modal-footer" id="msgModalFooter"></div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-head"><h3>Confirm Delete</h3><button class="modal-close" onclick="closeModal('confirmModal')">✕</button></div>
+    <div class="modal-body"><p id="confirmText" style="font-size:0.9rem;color:var(--gray-600)">Are you sure?</p></div>
+    <div class="modal-footer"><button class="btn-sec" onclick="closeModal('confirmModal')">Cancel</button><button class="btn-danger" id="confirmBtn">Delete</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+const API = '/api';
+let adminToken = localStorage.getItem('aipms_admin_token');
+let adminUser  = JSON.parse(localStorage.getItem('aipms_admin_user') || '{}');
+let admPage = 1, msgPage = 1, usrPage = 1;
+
+// ── Clock ─────────────────────────────────────────────────────
+setInterval(() => {
+  document.getElementById('serverTime').textContent =
+    new Date().toLocaleString('en-PK', { hour:'2-digit', minute:'2-digit', day:'2-digit', month:'short' });
+}, 1000);
+
+// ── Auth ──────────────────────────────────────────────────────
+function adminHeaders() {
+  return { 'Authorization': `Bearer ${adminToken}`, 'Content-Type': 'application/json' };
+}
+
+async function adminLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginErr');
+  err.className = 'l-err';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Logging in...';
+
+  try {
+    const res  = await fetch(`${API}/auth/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email:    document.getElementById('adminEmail').value,
+        password: document.getElementById('adminPw').value,
+      }),
+    });
+    const data = await res.json();
+    if (data.success) {
+      adminToken = data.token;
+      adminUser  = data.user;
+      localStorage.setItem('aipms_admin_token', adminToken);
+      localStorage.setItem('aipms_admin_user',  JSON.stringify(adminUser));
+      showAdminPanel();
+    } else {
+      err.textContent = data.message || 'Login failed.';
+      err.className = 'l-err show';
+    }
+  } catch (ex) {
+    err.textContent = 'Cannot connect to server.';
+    err.className = 'l-err show';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Login to Admin Panel';
+  }
+}
+
+function showAdminPanel() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'flex';
+  document.getElementById('sbName').textContent = adminUser.fullName || 'Admin';
+  document.getElementById('sbAvatar').textContent = (adminUser.fullName || 'A')[0].toUpperCase();
+  loadDashboard();
+}
+
+function adminLogout() {
+  localStorage.removeItem('aipms_admin_token');
+  localStorage.removeItem('aipms_admin_user');
+  window.location.reload();
+}
+
+// ── Init ──────────────────────────────────────────────────────
+if (adminToken) {
+  fetch(`${API}/auth/me`, { headers: { 'Authorization': `Bearer ${adminToken}` } })
+    .then(r => r.json())
+    .then(d => {
+      if (d.success && d.user.role === 'admin') showAdminPanel();
+      else { localStorage.removeItem('aipms_admin_token'); }
+    })
+    .catch(() => {});
+}
+
+// ── Navigation ────────────────────────────────────────────────
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(b => b.classList.remove('active'));
+  document.getElementById(id + 'Page').classList.add('active');
+  if (btn) btn.classList.add('active');
+  const titles = { dashboard:'Dashboard', admissions:'All Applications', messages:'Contact Messages', users:'Registered Users' };
+  document.getElementById('pageTitle').textContent = titles[id] || id;
+  if (id === 'admissions') loadAdmissions();
+  if (id === 'messages')   loadMessages();
+  if (id === 'users')      loadUsers();
+  // close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Show menu button on mobile
+if (window.innerWidth <= 768) document.getElementById('menuBtn').style.display = 'block';
+
+// ── Helpers ───────────────────────────────────────────────────
+function fmtDate(d) {
+  return d ? new Date(d).toLocaleDateString('en-PK', { day:'2-digit', month:'short', year:'numeric' }) : '—';
+}
+function statusClass(s) {
+  const m = { Pending:'s-pending','Under Review':'s-review',Accepted:'s-accepted',Rejected:'s-rejected',
+    Waitlisted:'s-waitlisted',New:'s-new',Read:'s-read',Replied:'s-replied',Closed:'s-closed' };
+  return m[s] || 's-pending';
+}
+function avatarColor(i) {
+  const c = ['#0d6e3a','#2563eb','#7c3aed','#c49a1a','#dc2626','#0891b2'];
+  return c[i % c.length];
+}
+let _debounceTimers = {};
+function debounce(fn, ms) {
+  return function(...args) {
+    clearTimeout(_debounceTimers[fn]);
+    _debounceTimers[fn] = setTimeout(() => fn(...args), ms);
+  };
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ── DASHBOARD ─────────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const res  = await fetch(`${API}/admin/dashboard`, { headers: adminHeaders() });
+    const data = await res.json();
+    if (!data.success) return;
+    const d = data.data;
+
+    document.getElementById('st-total').textContent    = d.admissions.total;
+    document.getElementById('st-pending').textContent  = d.admissions.pending;
+    document.getElementById('st-accepted').textContent = d.admissions.accepted;
+    document.getElementById('st-rejected').textContent = d.admissions.rejected;
+    document.getElementById('st-msgs').textContent     = d.messages.total;
+    document.getElementById('st-users').textContent    = d.users.total;
+    document.getElementById('st-unread').textContent   = `${d.admissions.unread} unread`;
+    document.getElementById('st-msgUnread').textContent = d.messages.unread > 0 ? `${d.messages.unread} unread` : '';
+
+    // Badges
+    if (d.admissions.unread > 0) {
+      const b = document.getElementById('unreadBadge');
+      b.textContent = d.admissions.unread;
+      b.style.display = 'inline';
+    }
+    if (d.messages.unread > 0) {
+      const b = document.getElementById('msgBadge');
+      b.textContent = d.messages.unread;
+      b.style.display = 'inline';
+    }
+
+    // Recent list
+    const rl = document.getElementById('recentList');
+    if (!d.recent || d.recent.length === 0) {
+      rl.innerHTML = '<div class="empty-state"><div class="ei">📭</div><h4>No applications yet</h4></div>';
+      return;
+    }
+    rl.innerHTML = d.recent.map((a, i) => `
+      <div class="rl-item" onclick="viewAdmission('${a._id}')">
+        <div class="rl-avatar" style="background:${avatarColor(i)}">${a.studentName[0].toUpperCase()}</div>
+        <div class="rl-info">
+          <div class="rl-name">
+            ${!a.isRead ? '<span class="unread-dot"></span>' : ''}
+            ${a.studentName}
+          </div>
+          <div class="rl-sub">${a.applicationId} · ${a.classApplying}</div>
+        </div>
+        <div class="rl-right">
+          <span class="status ${statusClass(a.status)}">${a.status}</span>
+          <div class="rl-date">${fmtDate(a.createdAt)}</div>
+        </div>
+      </div>`).join('');
+  } catch (err) {
+    console.error('Dashboard error:', err);
+  }
+}
+
+// ── ADMISSIONS TABLE ──────────────────────────────────────────
+async function loadAdmissions() {
+  const search  = document.getElementById('admSearch').value;
+  const status  = document.getElementById('admStatus').value;
+  const cls     = document.getElementById('admClass').value;
+  const params  = new URLSearchParams({ page: admPage, limit: 15 });
+  if (search) params.set('search', search);
+  if (status) params.set('status', status);
+  if (cls)    params.set('classApplying', cls);
+
+  try {
+    const res  = await fetch(`${API}/admin/admissions?${params}`, { headers: adminHeaders() });
+    const data = await res.json();
+    const tbody = document.getElementById('admTable');
+
+    if (!data.success || data.data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2rem;color:#9ca3af">No applications found.</td></tr>';
+      document.getElementById('admPagination').innerHTML = '';
+      return;
+    }
+
+    tbody.innerHTML = data.data.map((a, i) => `
+      <tr>
+        <td>
+          <code style="font-size:0.78rem;color:var(--green)">${a.applicationId}</code>
+          ${!a.isRead ? '<span class="unread-dot" style="display:inline-block;vertical-align:middle"></span>' : ''}
+        </td>
+        <td>
+          <div style="font-weight:600;color:var(--gray-800)">${a.studentName}</div>
+          <div style="font-size:0.75rem;color:var(--gray-400)">${a.fatherName}</div>
+        </td>
+        <td>${a.classApplying}</td>
+        <td>
+          <div style="font-size:0.82rem">${a.contactNumber}</div>
+          ${a.email ? `<div style="font-size:0.75rem;color:var(--gray-400)">${a.email}</div>` : ''}
+        </td>
+        <td><span class="status ${statusClass(a.status)}">${a.status}</span></td>
+        <td style="font-size:0.8rem;color:var(--gray-400)">${fmtDate(a.createdAt)}</td>
+        <td>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <button class="action-btn ab-view"  onclick="viewAdmission('${a._id}')">View</button>
+            <button class="action-btn ab-reply" onclick="viewAdmission('${a._id}', true)">Reply</button>
+            <button class="action-btn ab-del"   onclick="deleteAdmission('${a._id}', '${a.studentName}')">Del</button>
+          </div>
+        </td>
+      </tr>`).join('');
+
+    renderPagination('adm', admPage, data.pages, data.total);
+  } catch (err) {
+    console.error('Admissions load error:', err);
+  }
+}
+
+// ── VIEW ADMISSION DETAIL ─────────────────────────────────────
+async function viewAdmission(id, scrollToReply = false) {
+  openModal('admModal');
+  document.getElementById('admModalBody').innerHTML = '<div style="text-align:center;padding:2rem;color:#6b7280">Loading...</div>';
+  document.getElementById('admModalFooter').innerHTML = '';
+
+  try {
+    const res  = await fetch(`${API}/admin/admissions/${id}`, { headers: adminHeaders() });
+    const data = await res.json();
+    if (!data.success) return;
+    const a = data.data;
+
+    document.getElementById('admModalTitle').textContent = `Application — ${a.applicationId}`;
+
+    const repliesHtml = a.replies && a.replies.length > 0
+      ? a.replies.map(r => `
+        <div class="reply-box">
+          <div class="rb-meta">
+            <span>By: <strong>${r.sentBy}</strong></span>
+            <span>${fmtDate(r.sentAt)} ${r.emailSent ? '<span class="email-pill">✉ Email sent</span>' : '<span style="font-size:0.68rem;color:#9ca3af">No email</span>'}</span>
+          </div>
+          <div class="rb-text">${r.message.replace(/\n/g,'<br>')}</div>
+        </div>`).join('')
+      : '<p style="color:#9ca3af;font-size:0.85rem">No replies yet.</p>';
+
+    document.getElementById('admModalBody').innerHTML = `
+      <div class="alert" id="admReplyAlert"></div>
+
+      <div class="detail-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+          <span class="status ${statusClass(a.status)}" style="font-size:0.85rem;padding:5px 16px">${a.status}</span>
+          <code style="font-size:0.8rem;color:var(--green);background:var(--green-light);padding:4px 10px;border-radius:6px">${a.applicationId}</code>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Student Information</h4>
+        <div class="detail-grid">
+          <div class="di"><label>Student Name</label><span>${a.studentName}</span></div>
+          <div class="di"><label>Father's Name</label><span>${a.fatherName}</span></div>
+          <div class="di"><label>B-Form / CNIC</label><span>${a.bFormCnic}</span></div>
+          <div class="di"><label>Date of Birth</label><span>${fmtDate(a.dateOfBirth)}</span></div>
+          <div class="di"><label>Gender</label><span>${a.gender}</span></div>
+          <div class="di"><label>Class Applying</label><span>${a.classApplying}</span></div>
+          <div class="di"><label>Previous School</label><span>${a.previousSchool || '—'}</span></div>
+          <div class="di"><label>Last Class Passed</label><span>${a.lastClassPassed || '—'}</span></div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Contact Information</h4>
+        <div class="detail-grid">
+          <div class="di"><label>Phone</label><span>${a.contactNumber}</span></div>
+          <div class="di"><label>Email</label><span>${a.email || '—'}</span></div>
+          <div class="di" style="grid-column:span 2"><label>Address</label><span>${a.homeAddress}</span></div>
+        </div>
+      </div>
+
+      ${a.userId ? `<div class="detail-section">
+        <h4>Linked User Account</h4>
+        <div class="detail-grid">
+          <div class="di"><label>Name</label><span>${a.userId.fullName || '—'}</span></div>
+          <div class="di"><label>Email</label><span>${a.userId.email || '—'}</span></div>
+        </div>
+      </div>` : ''}
+
+      ${a.adminNotes ? `<div style="padding:0.85rem 1rem;background:var(--gold-light);border-left:3px solid var(--gold);border-radius:6px;font-size:0.85rem;margin-bottom:1rem">
+        <strong>Admin Notes:</strong> ${a.adminNotes}
+      </div>` : ''}
+
+      <div class="detail-section">
+        <h4>Reply History (${a.replies ? a.replies.length : 0})</h4>
+        ${repliesHtml}
+      </div>
+
+      <!-- REPLY FORM -->
+      <div class="reply-form" id="replyForm">
+        <h4>✏️ Send Reply to Applicant</h4>
+        <div class="rf-row">
+          <label style="font-weight:600;font-size:0.82rem;color:var(--gray-700)">Update Status:</label>
+          <select id="newStatus">
+            <option value="">— Keep current (${a.status}) —</option>
+            <option>Pending</option><option>Under Review</option>
+            <option>Accepted</option><option>Rejected</option><option>Waitlisted</option>
+          </select>
+          ${a.email ? `<label class="chk-label"><input type="checkbox" id="sendEmail" checked> Send email to ${a.email}</label>` : '<span style="font-size:0.78rem;color:var(--rose)">⚠ No email address on file</span>'}
+        </div>
+        <textarea class="reply-textarea" id="replyMsg" placeholder="Write your reply message here..."></textarea>
+        <div style="margin-top:0.75rem;display:flex;gap:0.5rem">
+          <button class="btn-send" onclick="sendAdmissionReply('${a._id}')">Send Reply</button>
+        </div>
+      </div>`;
+
+    document.getElementById('admModalFooter').innerHTML = `
+      <button class="btn-sec" onclick="closeModal('admModal')">Close</button>
+      <button class="btn-danger" onclick="deleteAdmission('${a._id}','${a.studentName}');closeModal('admModal')">Delete Application</button>`;
+
+    if (scrollToReply) {
+      setTimeout(() => document.getElementById('replyForm')?.scrollIntoView({ behavior:'smooth', block:'center' }), 200);
+    }
+
+    // Update unread badge
+    loadDashboard();
+  } catch (err) {
+    document.getElementById('admModalBody').innerHTML = '<p style="color:var(--rose)">Failed to load application.</p>';
+  }
+}
+
+// ── SEND ADMISSION REPLY ──────────────────────────────────────
+async function sendAdmissionReply(id) {
+  const msg = document.getElementById('replyMsg').value.trim();
+  if (!msg) return showModalAlert('admReplyAlert', 'Please write a reply message.', 'error');
+
+  const status    = document.getElementById('newStatus').value || undefined;
+  const sendEmail = document.getElementById('sendEmail')?.checked ?? false;
+  const btn       = document.querySelector('.btn-send');
+  btn.disabled    = true;
+  btn.textContent = 'Sending...';
+
+  try {
+    const res  = await fetch(`${API}/admin/admissions/${id}/reply`, {
+      method: 'POST',
+      headers: adminHeaders(),
+      body: JSON.stringify({ message: msg, status, sendEmail }),
+    });
+    const data = await res.json();
+    showModalAlert('admReplyAlert', data.message, data.success ? 'success' : 'error');
+    if (data.success) {
+      document.getElementById('replyMsg').value = '';
+      // refresh the view
+      setTimeout(() => viewAdmission(id), 800);
+      loadAdmissions();
+      loadDashboard();
+    }
+  } catch (err) {
+    showModalAlert('admReplyAlert', 'Failed to send reply.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send Reply';
+  }
+}
+
+// ── DELETE ADMISSION ──────────────────────────────────────────
+function deleteAdmission(id, name) {
+  document.getElementById('confirmText').textContent = `Delete application for "${name}"? This cannot be undone.`;
+  document.getElementById('confirmBtn').onclick = async () => {
+    try {
+      await fetch(`${API}/admin/admissions/${id}`, { method:'DELETE', headers: adminHeaders() });
+      closeModal('confirmModal');
+      loadAdmissions();
+      loadDashboard();
+    } catch (err) { alert('Delete failed.'); }
+  };
+  openModal('confirmModal');
+}
+
+// ── MESSAGES TABLE ────────────────────────────────────────────
+async function loadMessages() {
+  const search = document.getElementById('msgSearch').value;
+  const status = document.getElementById('msgStatus').value;
+  const params = new URLSearchParams({ page: msgPage, limit: 15 });
+  if (search) params.set('search', search);
+  if (status) params.set('status', status);
+
+  try {
+    const res  = await fetch(`${API}/admin/messages?${params}`, { headers: adminHeaders() });
+    const data = await res.json();
+    const tbody = document.getElementById('msgTable');
+
+    if (!data.success || data.data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:#9ca3af">No messages found.</td></tr>';
+      document.getElementById('msgPagination').innerHTML = '';
+      return;
+    }
+
+    tbody.innerHTML = data.data.map(m => `
+      <tr>
+        <td>
+          ${!m.isRead ? '<span class="unread-dot" style="display:inline-block;vertical-align:middle"></span>' : ''}
+          <strong style="font-size:0.88rem">${m.name}</strong>
+        </td>
+        <td>
+          <div style="font-size:0.82rem">${m.phone || '—'}</div>
+          ${m.email ? `<div style="font-size:0.75rem;color:var(--gray-400)">${m.email}</div>` : ''}
+        </td>
+        <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.85rem">${m.subject || '—'}</td>
+        <td><span class="status ${statusClass(m.status)}">${m.status}</span></td>
+        <td style="font-size:0.8rem;color:var(--gray-400)">${fmtDate(m.createdAt)}</td>
+        <td>
+          <div style="display:flex;gap:0.4rem">
+            <button class="action-btn ab-view"  onclick="viewMessage('${m._id}')">View</button>
+            <button class="action-btn ab-reply" onclick="viewMessage('${m._id}', true)">Reply</button>
+            <button class="action-btn ab-del"   onclick="deleteMessage('${m._id}','${m.name}')">Del</button>
+          </div>
+        </td>
+      </tr>`).join('');
+
+    renderPagination('msg', msgPage, data.pages, data.total);
+  } catch (err) { console.error('Messages load error:', err); }
+}
+
+// ── VIEW MESSAGE DETAIL ───────────────────────────────────────
+async function viewMessage(id, scrollToReply = false) {
+  openModal('msgModal');
+  document.getElementById('msgModalBody').innerHTML = '<div style="text-align:center;padding:2rem;color:#6b7280">Loading...</div>';
+
+  try {
+    const res  = await fetch(`${API}/admin/messages/${id}`, { headers: adminHeaders() });
+    const data = await res.json();
+    if (!data.success) return;
+    const m = data.data;
+
+    document.getElementById('msgModalTitle').textContent = `Message from ${m.name}`;
+
+    const repliesHtml = m.replies && m.replies.length > 0
+      ? m.replies.map(r => `
+        <div class="reply-box">
+          <div class="rb-meta">
+            <span>By: <strong>${r.sentBy}</strong></span>
+            <span>${fmtDate(r.sentAt)} ${r.emailSent ? '<span class="email-pill">✉ Email sent</span>' : ''}</span>
+          </div>
+          <div class="rb-text">${r.message.replace(/\n/g,'<br>')}</div>
+        </div>`).join('')
+      : '<p style="color:#9ca3af;font-size:0.85rem">No replies yet.</p>';
+
+    document.getElementById('msgModalBody').innerHTML = `
+      <div class="alert" id="msgReplyAlert"></div>
+
+      <div class="detail-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+          <span class="status ${statusClass(m.status)}">${m.status}</span>
+          <span style="font-size:0.75rem;color:var(--gray-400)">${fmtDate(m.createdAt)}</span>
+        </div>
+        <h4>Sender Details</h4>
+        <div class="detail-grid">
+          <div class="di"><label>Name</label><span>${m.name}</span></div>
+          <div class="di"><label>Phone</label><span>${m.phone || '—'}</span></div>
+          <div class="di"><label>Email</label><span>${m.email || '—'}</span></div>
+          <div class="di"><label>Subject</label><span>${m.subject || '—'}</span></div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Message</h4>
+        <div style="background:var(--gray-50);border-radius:8px;padding:1rem;font-size:0.9rem;color:var(--gray-700);line-height:1.7">${m.message.replace(/\n/g,'<br>')}</div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Reply History (${m.replies ? m.replies.length : 0})</h4>
+        ${repliesHtml}
+      </div>
+
+      <div class="reply-form" id="msgReplyForm">
+        <h4>✏️ Send Reply</h4>
+        <div class="rf-row">
+          ${m.email ? `<label class="chk-label"><input type="checkbox" id="msgSendEmail" checked> Send email to ${m.email}</label>`
+            : '<span style="font-size:0.78rem;color:var(--rose)">⚠ No email address — reply will be saved only</span>'}
+        </div>
+        <textarea class="reply-textarea" id="msgReplyText" placeholder="Write your reply..."></textarea>
+        <div style="margin-top:0.75rem">
+          <button class="btn-send" onclick="sendMessageReply('${m._id}')">Send Reply</button>
+        </div>
+      </div>`;
+
+    document.getElementById('msgModalFooter').innerHTML = `
+      <button class="btn-sec" onclick="closeModal('msgModal')">Close</button>
+      <button class="btn-danger" onclick="deleteMessage('${m._id}','${m.name}');closeModal('msgModal')">Delete</button>`;
+
+    if (scrollToReply) {
+      setTimeout(() => document.getElementById('msgReplyForm')?.scrollIntoView({ behavior:'smooth', block:'center' }), 200);
+    }
+    loadDashboard();
+  } catch (err) {
+    document.getElementById('msgModalBody').innerHTML = '<p style="color:var(--rose)">Failed to load message.</p>';
+  }
+}
+
+// ── SEND MESSAGE REPLY ────────────────────────────────────────
+async function sendMessageReply(id) {
+  const msg = document.getElementById('msgReplyText').value.trim();
+  if (!msg) return showModalAlert('msgReplyAlert', 'Please write a reply.', 'error');
+
+  const sendEmail = document.getElementById('msgSendEmail')?.checked ?? false;
+  const btn       = document.querySelector('#msgReplyForm .btn-send');
+  btn.disabled    = true;
+  btn.textContent = 'Sending...';
+
+  try {
+    const res  = await fetch(`${API}/admin/messages/${id}/reply`, {
+      method: 'POST',
+      headers: adminHeaders(),
+      body: JSON.stringify({ message: msg, sendEmail }),
+    });
+    const data = await res.json();
+    showModalAlert('msgReplyAlert', data.message, data.success ? 'success' : 'error');
+    if (data.success) {
+      document.getElementById('msgReplyText').value = '';
+      setTimeout(() => viewMessage(id), 800);
+      loadMessages();
+      loadDashboard();
+    }
+  } catch (err) {
+    showModalAlert('msgReplyAlert', 'Failed.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send Reply';
+  }
+}
+
+// ── DELETE MESSAGE ────────────────────────────────────────────
+function deleteMessage(id, name) {
+  document.getElementById('confirmText').textContent = `Delete message from "${name}"?`;
+  document.getElementById('confirmBtn').onclick = async () => {
+    await fetch(`${API}/admin/messages/${id}`, { method:'DELETE', headers: adminHeaders() });
+    closeModal('confirmModal');
+    loadMessages();
+    loadDashboard();
+  };
+  openModal('confirmModal');
+}
+
+// ── USERS TABLE ───────────────────────────────────────────────
+async function loadUsers() {
+  const search = document.getElementById('usrSearch').value;
+  const params = new URLSearchParams({ page: usrPage, limit: 15 });
+  if (search) params.set('search', search);
+
+  try {
+    const res  = await fetch(`${API}/admin/users?${params}`, { headers: adminHeaders() });
+    const data = await res.json();
+    const tbody = document.getElementById('userTable');
+
+    if (!data.success || data.data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2rem;color:#9ca3af">No users found.</td></tr>';
+      document.getElementById('usrPagination').innerHTML = '';
+      return;
+    }
+
+    tbody.innerHTML = data.data.map((u, i) => `
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:30px;height:30px;border-radius:50%;background:${avatarColor(i)};display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:700;flex-shrink:0">${u.fullName[0].toUpperCase()}</div>
+            <strong style="font-size:0.88rem">${u.fullName}</strong>
+          </div>
+        </td>
+        <td style="font-size:0.82rem">${u.email}</td>
+        <td style="font-size:0.82rem">${u.phone || '—'}</td>
+        <td>
+          ${u.admissionId
+            ? `<code style="font-size:0.75rem;color:var(--green)">${u.admissionId.applicationId}</code>
+               <div><span class="status ${statusClass(u.admissionId.status)}">${u.admissionId.status}</span></div>`
+            : '<span style="color:var(--gray-400);font-size:0.8rem">No application</span>'}
+        </td>
+        <td style="font-size:0.8rem;color:var(--gray-400)">${fmtDate(u.createdAt)}</td>
+        <td><span class="status ${u.isActive ? 's-accepted' : 's-rejected'}">${u.isActive ? 'Active' : 'Inactive'}</span></td>
+        <td>
+          <button class="action-btn ab-toggle" onclick="toggleUser('${u._id}', this)">${u.isActive ? 'Deactivate' : 'Activate'}</button>
+        </td>
+      </tr>`).join('');
+
+    renderPagination('usr', usrPage, data.pages, data.total);
+  } catch (err) { console.error('Users load error:', err); }
+}
+
+// ── TOGGLE USER ───────────────────────────────────────────────
+async function toggleUser(id, btn) {
+  btn.disabled = true;
+  btn.textContent = '...';
+  try {
+    const res  = await fetch(`${API}/admin/users/${id}/toggle`, { method:'PATCH', headers: adminHeaders() });
+    const data = await res.json();
+    if (data.success) loadUsers();
+  } catch (_) {}
+  btn.disabled = false;
+}
+
+// ── PAGINATION ────────────────────────────────────────────────
+function renderPagination(prefix, current, total, totalItems) {
+  const el = document.getElementById(prefix + 'Pagination');
+  if (total <= 1) { el.innerHTML = `<span>${totalItems} record(s)</span><div></div>`; return; }
+
+  const pages = [];
+  for (let i = 1; i <= total; i++) {
+    pages.push(`<button class="pg-btn ${i === current ? 'active' : ''}" onclick="${prefix}Page=${i};load${prefix.charAt(0).toUpperCase()+prefix.slice(1)}s()">${i}</button>`);
+  }
+  el.innerHTML = `<span>${totalItems} record(s)</span><div class="pg-btns">${pages.join('')}</div>`;
+}
+
+// ── MODAL ALERT ───────────────────────────────────────────────
+function showModalAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `alert ${type} show`;
+  setTimeout(() => { el.className = 'alert'; }, 4000);
+}
+</script>
+</body>
+</html>

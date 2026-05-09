@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Allama Iqbal Public Model School</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#0d6e3a;--green-dark:#094d29;--green-light:#e8f5ee;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-700:#374151;--gray-800:#1f2937;--rose:#dc2626}
+body{font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;background:linear-gradient(135deg,#094d29 0%,#0d6e3a 50%,#1a8f4e 100%);position:relative;overflow:hidden}
+body::before{content:'';position:absolute;width:600px;height:600px;background:rgba(255,255,255,.04);border-radius:50%;top:-200px;right:-200px;pointer-events:none}
+body::after{content:'';position:absolute;width:400px;height:400px;background:rgba(196,154,26,.1);border-radius:50%;bottom:-100px;left:-100px;pointer-events:none}
+.card{background:#fff;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.25);width:100%;max-width:430px;overflow:hidden;position:relative;z-index:1}
+.card-hd{background:linear-gradient(135deg,var(--green-dark),var(--green));padding:1.75rem 2rem;text-align:center}
+.emblem{width:60px;height:60px;background:rgba(255,255,255,.2);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;font-size:1.8rem;color:#fff;font-family:Georgia,serif;font-weight:700}
+.card-hd h1{color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:3px}
+.card-hd p{color:rgba(255,255,255,.72);font-size:.78rem}
+.card-body{padding:1.75rem 2rem}
+.tabs{display:flex;border-bottom:2px solid var(--gray-200);margin-bottom:1.5rem}
+.tab{flex:1;padding:9px 0;text-align:center;font-size:.85rem;font-weight:600;color:var(--gray-400);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+.pane{display:none}
+.pane.active{display:block;animation:fu .25s ease}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.alert{padding:10px 14px;border-radius:8px;font-size:.83rem;font-weight:500;margin-bottom:1rem;display:none}
+.alert.show{display:block}
+.alert.error  {background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.alert.success{background:var(--green-light);border:1px solid #86efac;color:#14532d}
+.alert.info   {background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.8rem;font-weight:600;color:var(--gray-700);margin-bottom:5px}
+.pw-wrap{position:relative}
+.fg input{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:.9rem;font-family:inherit;color:var(--gray-800);transition:all .2s;background:#fff}
+.fg input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(13,110,58,.1)}
+.pw-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:.95rem;color:var(--gray-400);padding:4px}
+.pw-btn:hover{color:var(--gray-700)}
+.btn-main{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:.93rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;margin-top:.25rem}
+.btn-main:hover:not(:disabled){background:var(--green-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,110,58,.3)}
+.btn-main:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.btn-google{width:100%;padding:11px 14px;background:#fff;color:var(--gray-700);border:1.5px solid var(--gray-200);border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1.1rem}
+.btn-google:hover{background:var(--gray-100);border-color:#9ca3af;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.or{display:flex;align-items:center;gap:10px;margin-bottom:1.1rem;color:var(--gray-400);font-size:.78rem}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--gray-200)}
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .65s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{text-align:center;font-size:.8rem;color:var(--gray-400);margin-top:1rem}
+.links a{color:var(--green);font-weight:600;text-decoration:none;cursor:pointer}
+.links a:hover{text-decoration:underline}
+.forgot-link{text-align:right;margin-bottom:.35rem;font-size:.78rem}
+.forgot-link a{color:var(--gray-400);cursor:pointer;text-decoration:none}
+.forgot-link a:hover{color:var(--green)}
+.back{text-align:center;padding:.9rem 2rem;border-top:1px solid var(--gray-100);font-size:.78rem}
+.back a{color:var(--gray-400);text-decoration:none}
+.back a:hover{color:var(--green)}
+.strength{height:4px;background:var(--gray-200);border-radius:100px;margin-top:6px;overflow:hidden}
+.strength-bar{height:100%;border-radius:100px;transition:all .3s;width:0}
+.strength-label{font-size:.7rem;color:var(--gray-400);margin-top:3px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-hd">
+    <div class="emblem">A</div>
+    <h1>Student Portal</h1>
+    <p>Allama Iqbal Public Model School, Bagrianwala</p>
+  </div>
+  <div class="card-body">
+    <div class="tabs" id="mainTabs">
+      <div class="tab active" id="tab-login"    onclick="switchTab('login')">Login</div>
+      <div class="tab"        id="tab-register" onclick="switchTab('register')">Register</div>
+    </div>
+    <div class="alert" id="alert"></div>
+
+    <!-- LOGIN -->
+    <div class="pane active" id="pane-login">
+      <button class="btn-google" onclick="googleSignIn()"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Continue with Google</button>
+      <div class="or">OR</div>
+      <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+        <div class="fg"><label>Email Address</label><input type="email" id="lEmail" placeholder="your@gmail.com" required autocomplete="email"></div>
+        <div class="fg">
+          <label>Password</label>
+          <div class="forgot-link"><a onclick="switchTab('forgot')">Forgot password?</a></div>
+          <div class="pw-wrap"><input type="password" id="lPw" placeholder="Your password" required><button type="button" class="pw-btn" onclick="togglePw('lPw',this)" tabindex="-1">👁</button></div>
+        </div>
+        <button type="submit" class="btn-main" id="loginBtn">Login</button>
+      </form>
+      <div class="links">Don't have an account? <a onclick="switchTab('register')">Create one free →</a></div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="pane" id="pane-register">
+      <button class="btn-google" onclick="googleSignIn()"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Sign up with Google</button>
+      <div class="or">OR create account manually</div>
+      <form id="regForm" onsubmit="handleRegister(event)" novalidate>
+        <div class="fg"><label>Full Name</label><input type="text" id="rName" placeholder="Muhammad Ali" required autocomplete="name"></div>
+        <div class="fg"><label>Email Address</label><input type="email" id="rEmail" placeholder="your@gmail.com" required autocomplete="email"></div>
+        <div class="fg"><label>Phone <span style="color:var(--gray-400);font-weight:400">(optional)</span></label><input type="tel" id="rPhone" placeholder="0300-1234567"></div>
+        <div class="fg">
+          <label>Password</label>
+          <div class="pw-wrap"><input type="password" id="rPw" placeholder="At least 6 characters" required oninput="checkStrength(this.value)"><button type="button" class="pw-btn" onclick="togglePw('rPw',this)" tabindex="-1">👁</button></div>
+          <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
+          <div class="strength-label" id="strengthLabel"></div>
+        </div>
+        <div class="fg"><label>Confirm Password</label><input type="password" id="rPw2" placeholder="Repeat password" required></div>
+        <button type="submit" class="btn-main" id="regBtn">Create Account</button>
+      </form>
+      <div class="links">Already have an account? <a onclick="switchTab('login')">Login →</a></div>
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+    <div class="pane" id="pane-forgot">
+      <div style="text-align:center;margin-bottom:1.25rem">
+        <div style="font-size:2.5rem;margin-bottom:.5rem">🔑</div>
+        <h3 style="font-size:1rem;color:var(--gray-800);margin-bottom:.25rem">Forgot Password?</h3>
+        <p style="font-size:.82rem;color:var(--gray-500);line-height:1.5">Enter your registered email. We'll send a new password to your inbox.</p>
+      </div>
+      <form id="forgotForm" onsubmit="handleForgot(event)" novalidate>
+        <div class="fg"><label>Registered Email Address</label><input type="email" id="fEmail" placeholder="your@email.com" required></div>
+        <button type="submit" class="btn-main" id="forgotBtn">Send New Password</button>
+      </form>
+      <div class="links" style="margin-top:1rem"><a onclick="switchTab('login')">← Back to Login</a></div>
+    </div>
+  </div>
+  <div class="back"><a href="/">← Back to School Website</a></div>
+</div>
+
+<script>
+const API = '/api/auth';
+const urlParams  = new URLSearchParams(window.location.search);
+const urlToken   = urlParams.get('token');
+const urlName    = urlParams.get('name');
+const urlRole    = urlParams.get('role');
+const redirectTo = sessionStorage.getItem('login_redirect') || urlParams.get('redirect') || '/portal';
+
+// Handle Google OAuth callback
+if (urlToken) {
+  localStorage.setItem('aipms_token', urlToken);
+  localStorage.setItem('aipms_user', JSON.stringify({ fullName: decodeURIComponent(urlName||''), role: urlRole||'user' }));
+  sessionStorage.removeItem('login_redirect');
+  window.location.replace(redirectTo);
+}
+
+// Already logged in?
+if (localStorage.getItem('aipms_token') && !urlToken) window.location.replace(redirectTo);
+
+if (urlParams.get('error') === 'google_failed') {
+  setTimeout(() => showAlert('Google sign-in failed. Please try email/password instead.','error'), 100);
+}
+
+function showAlert(msg, type='error') {
+  const el = document.getElementById('alert');
+  el.innerHTML = msg; el.className = `alert ${type} show`;
+}
+function clearAlert() { document.getElementById('alert').className = 'alert'; }
+function setLoading(id, on, txt) {
+  const b = document.getElementById(id);
+  b.disabled = on;
+  b.innerHTML = on ? '<span class="spinner"></span>Please wait...' : txt;
+}
+function togglePw(id, btn) {
+  const el = document.getElementById(id);
+  const s = el.type === 'password';
+  el.type = s ? 'text' : 'password';
+  btn.textContent = s ? '🙈' : '👁';
+}
+function switchTab(tab) {
+  ['login','register','forgot'].forEach(t => {
+    document.getElementById('pane-'+t).classList.toggle('active', t===tab);
+    const el = document.getElementById('tab-'+t);
+    if (el) el.classList.toggle('active', t===tab);
+  });
+  document.getElementById('mainTabs').style.display = tab==='forgot'?'none':'flex';
+  clearAlert();
+  setTimeout(() => { const f = document.querySelector('#pane-'+tab+' input'); if(f) f.focus(); },50);
+}
+function checkStrength(pw) {
+  let s=0;
+  if(pw.length>=6)s++;if(pw.length>=10)s++;
+  if(/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;
+  const m=[{w:'0%',c:'transparent',t:''},{w:'25%',c:'#ef4444',t:'Too weak'},{w:'50%',c:'#f59e0b',t:'Fair'},{w:'75%',c:'#3b82f6',t:'Good'},{w:'90%',c:'#22c55e',t:'Strong'},{w:'100%',c:'#16a34a',t:'Very strong ✓'}];
+  const d=m[s]||m[0];
+  const bar=document.getElementById('strengthBar'),lbl=document.getElementById('strengthLabel');
+  bar.style.width=d.w;bar.style.background=d.c;lbl.textContent=d.t;lbl.style.color=d.c;
+}
+function googleSignIn() {
+  sessionStorage.setItem('login_redirect', redirectTo);
+  window.location.href = '/api/auth/google';
+}
+
+async function handleLogin(e) {
+  e.preventDefault(); clearAlert();
+  const email=document.getElementById('lEmail').value.trim();
+  const pw=document.getElementById('lPw').value;
+  if(!email||!pw) return showAlert('Please enter your email and password.');
+  setLoading('loginBtn',true);
+  try {
+    const res=await fetch(`${API}/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
+    const data=await res.json();
+    if(data.success){
+      localStorage.setItem('aipms_token',data.token);
+      localStorage.setItem('aipms_user',JSON.stringify(data.user));
+      showAlert('✅ '+data.message,'success');
+      setTimeout(()=>window.location.replace(redirectTo),700);
+    } else {
+      if(data.message?.includes('Google')) {
+        showAlert(data.message+'<br><button onclick="googleSignIn()" style="margin-top:.5rem;padding:6px 14px;background:#4285F4;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;font-family:inherit">Sign in with Google</button>','info');
+      } else {
+        showAlert(data.message||'Login failed.');
+      }
+    }
+  } catch{ showAlert('Cannot connect to server. Please try again.'); }
+  setLoading('loginBtn',false,'Login');
+}
+
+async function handleRegister(e) {
+  e.preventDefault(); clearAlert();
+  const name=document.getElementById('rName').value.trim();
+  const email=document.getElementById('rEmail').value.trim();
+  const phone=document.getElementById('rPhone').value.trim();
+  const pw=document.getElementById('rPw').value;
+  const pw2=document.getElementById('rPw2').value;
+  if(!name) return showAlert('Please enter your full name.');
+  if(!email) return showAlert('Please enter your email address.');
+  if(pw.length<6) return showAlert('Password must be at least 6 characters.');
+  if(pw!==pw2) return showAlert('Passwords do not match. Please re-enter.');
+  setLoading('regBtn',true);
+  try {
+    const res=await fetch(`${API}/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fullName:name,email,password:pw,phone})});
+    const data=await res.json();
+    if(data.success){
+      localStorage.setItem('aipms_token',data.token);
+      localStorage.setItem('aipms_user',JSON.stringify(data.user));
+      showAlert('🎉 '+data.message,'success');
+      setTimeout(()=>window.location.replace(redirectTo),800);
+    } else {
+      if(res.status===409){
+        showAlert(data.message+' <a onclick="switchTab(\'login\')" style="font-weight:700;color:var(--green);cursor:pointer">Click here to Login →</a>','info');
+      } else { showAlert(data.message||'Registration failed.'); }
+    }
+  } catch{ showAlert('Cannot connect to server. Please try again.'); }
+  setLoading('regBtn',false,'Create Account');
+}
+
+async function handleForgot(e) {
+  e.preventDefault(); clearAlert();
+  const email=document.getElementById('fEmail').value.trim();
+  if(!email) return showAlert('Please enter your email address.');
+  setLoading('forgotBtn',true);
+  try {
+    const res=await fetch(`${API}/forgot-password`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    const data=await res.json();
+    if(data.success){
+      let msg='✅ '+data.message;
+      if(data.devPassword){
+        msg=`⚠️ <strong>Dev Mode — Email not configured.</strong><br>Your new temporary password:<br><code style="display:block;margin:.5rem 0;padding:8px 12px;background:#f3f4f6;border-radius:6px;font-size:1.05rem;letter-spacing:2px;text-align:center">${data.devPassword}</code><small style="color:var(--gray-500)">Set EMAIL_USER and EMAIL_PASS in .env for real email delivery.</small>`;
+      }
+      showAlert(msg,'success');
+      document.getElementById('forgotForm').reset();
+      if(!data.devPassword) setTimeout(()=>switchTab('login'),6000);
+    } else { showAlert(data.message||'Failed.'); }
+  } catch{ showAlert('Cannot connect to server.'); }
+  setLoading('forgotBtn',false,'Send New Password');
+}
+
+// Handle tab param
+const tp=urlParams.get('tab');
+if(tp==='register') switchTab('register');
+if(tp==='forgot')   switchTab('forgot');
+</script>
+</body>
+</html>

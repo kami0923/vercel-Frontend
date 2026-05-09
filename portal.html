@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portal — Allama Iqbal Public Model School</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#0d6e3a;--green-dark:#094d29;--green-light:#e8f5ee;--gold:#c49a1a;--gold-light:#fdf6dc;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--navy:#0c1f3f;--rose:#dc2626;--radius:10px;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--gray-50);min-height:100vh}
+/* NAV */
+nav{background:var(--green-dark);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo{width:38px;height:38px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.1rem}
+.nav-brand span{color:#fff;font-weight:700;font-size:0.92rem}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-user{color:rgba(255,255,255,0.8);font-size:0.85rem}
+.nav-user strong{color:#fff}
+.btn-logout{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:6px 16px;border-radius:8px;font-size:0.83rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s}
+.btn-logout:hover{background:rgba(255,255,255,0.25)}
+/* LAYOUT */
+.page{max-width:900px;margin:0 auto;padding:2rem 1rem}
+.page-title{font-size:1.6rem;font-weight:700;color:var(--gray-800);margin-bottom:0.25rem}
+.page-sub{color:var(--gray-500);font-size:0.88rem;margin-bottom:2rem}
+/* TABS */
+.portal-tabs{display:flex;gap:0.5rem;border-bottom:2px solid var(--gray-200);margin-bottom:2rem}
+.ptab{padding:10px 18px;border:none;background:none;font-family:inherit;font-size:0.88rem;font-weight:600;color:var(--gray-500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s}
+.ptab:hover{color:var(--green)}
+.ptab.active{color:var(--green);border-bottom-color:var(--green)}
+.pane{display:none}
+.pane.active{display:block}
+/* CARDS */
+.card{background:#fff;border-radius:14px;border:1px solid var(--gray-200);padding:1.75rem;margin-bottom:1.25rem}
+.card h3{font-size:1rem;font-weight:700;color:var(--gray-800);margin-bottom:1rem}
+/* STATUS BADGE */
+.status{display:inline-block;padding:4px 14px;border-radius:100px;font-size:0.78rem;font-weight:700}
+.s-pending{background:#fef3c7;color:#92400e}
+.s-review{background:#dbeafe;color:#1e40af}
+.s-accepted{background:#d1fae5;color:#065f46}
+.s-rejected{background:#fee2e2;color:#7f1d1d}
+.s-waitlisted{background:#ede9fe;color:#4c1d95}
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.info-item label{font-size:0.75rem;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:2px}
+.info-item span{font-size:0.9rem;color:var(--gray-700);font-weight:500}
+/* REPLY THREAD */
+.reply{background:var(--gray-50);border-radius:10px;padding:1rem 1.25rem;margin-bottom:0.75rem;border-left:3px solid var(--green)}
+.reply-meta{font-size:0.75rem;color:var(--gray-400);margin-bottom:0.5rem;display:flex;justify-content:space-between}
+.reply-text{font-size:0.9rem;color:var(--gray-700);line-height:1.6}
+.email-badge{display:inline-flex;align-items:center;gap:4px;font-size:0.7rem;background:var(--green-light);color:var(--green);padding:2px 8px;border-radius:100px}
+/* FORM */
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--gray-700);margin-bottom:5px}
+.form-group input{width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:0.9rem;font-family:inherit;color:var(--gray-800)}
+.form-group input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(13,110,58,0.1)}
+.btn-green{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;border:none;font-weight:600;font-family:inherit;font-size:0.88rem;cursor:pointer;transition:all 0.2s}
+.btn-green:hover{background:var(--green-dark);transform:translateY(-1px)}
+.btn-green:disabled{opacity:0.65;cursor:not-allowed}
+/* EMPTY */
+.empty{text-align:center;padding:3rem;color:var(--gray-400)}
+.empty .icon{font-size:3rem;margin-bottom:1rem}
+.empty h4{color:var(--gray-600);font-size:1rem;margin-bottom:0.5rem}
+.empty p{font-size:0.85rem;line-height:1.6}
+/* TRACK */
+.track-wrap{display:flex;gap:0.75rem;margin-bottom:1.5rem}
+.track-wrap input{flex:1;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:0.9rem;font-family:inherit}
+.track-wrap input:focus{outline:none;border-color:var(--green)}
+.btn-track{background:var(--green);color:#fff;padding:10px 20px;border-radius:8px;border:none;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
+/* ALERTS */
+.alert{padding:10px 14px;border-radius:8px;font-size:0.85rem;font-weight:500;margin-bottom:1rem;display:none}
+.alert.error{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.alert.success{background:var(--green-light);border:1px solid #86efac;color:#14532d}
+.alert.show{display:block}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}.nav-user{display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-brand">
+    <div class="nav-logo">A</div>
+    <span>Allama Iqbal Public Model School</span>
+  </a>
+  <div class="nav-right">
+    <span class="nav-user">Welcome, <strong id="navName">...</strong></span>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+  <div class="page-title">My Student Portal</div>
+  <div class="page-sub">Track your application, view admin replies, and manage your profile.</div>
+
+  <div class="portal-tabs">
+    <button class="ptab active" onclick="openTab('application',this)">📝 My Application</button>
+    <button class="ptab" onclick="openTab('track',this)">🔍 Track Application</button>
+    <button class="ptab" onclick="openTab('profile',this)">👤 My Profile</button>
+  </div>
+
+  <!-- APPLICATION TAB -->
+  <div class="pane active" id="applicationPane">
+    <div id="appLoading" style="text-align:center;padding:3rem;color:#6b7280">Loading your application...</div>
+    <div id="appContent" style="display:none"></div>
+  </div>
+
+  <!-- TRACK TAB -->
+  <div class="pane" id="trackPane">
+    <div class="card">
+      <h3>Track Any Application</h3>
+      <div class="track-wrap">
+        <input type="text" id="trackId" placeholder="Enter Application ID (e.g. AIPMS-2024-0001)">
+        <button class="btn-track" onclick="trackApplication()">Track</button>
+      </div>
+      <div id="trackResult"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div class="pane" id="profilePane">
+    <div class="card">
+      <h3>My Profile</h3>
+      <div class="alert" id="profileAlert"></div>
+      <form id="profileForm" onsubmit="updateProfile(event)">
+        <div class="info-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="profName" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="profPhone" placeholder="0300-1234567">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="profEmail" disabled style="opacity:0.6">
+        </div>
+        <button type="submit" class="btn-green" id="profBtn">Update Profile</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Change Password</h3>
+      <div class="alert" id="pwAlert"></div>
+      <form id="pwForm" onsubmit="changePassword(event)">
+        <div class="form-group"><label>Current Password</label><input type="password" id="curPw" required></div>
+        <div class="form-group"><label>New Password</label><input type="password" id="newPw" placeholder="At least 6 characters" required></div>
+        <div class="form-group"><label>Confirm New Password</label><input type="password" id="newPw2" required></div>
+        <button type="submit" class="btn-green" id="pwBtn">Change Password</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const API   = '/api';
+const token = localStorage.getItem('aipms_token');
+const user  = JSON.parse(localStorage.getItem('aipms_user') || '{}');
+
+// Guard — redirect if not logged in
+if (!token) { window.location.href = '/login'; }
+
+document.getElementById('navName').textContent = user.fullName || 'User';
+
+function logout() {
+  localStorage.removeItem('aipms_token');
+  localStorage.removeItem('aipms_user');
+  window.location.href = '/login';
+}
+
+function authHeaders() {
+  return { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id + 'Pane').classList.add('active');
+  btn.classList.add('active');
+  if (id === 'profile') loadProfile();
+}
+
+function statusClass(s) {
+  const m = { Pending:'s-pending','Under Review':'s-review',Accepted:'s-accepted',Rejected:'s-rejected',Waitlisted:'s-waitlisted' };
+  return m[s] || 's-pending';
+}
+
+function fmtDate(d) {
+  return d ? new Date(d).toLocaleDateString('en-PK', { day:'2-digit', month:'short', year:'numeric' }) : '—';
+}
+
+// ── Load application ──────────────────────────────────────────
+async function loadApplication() {
+  try {
+    const res  = await fetch(`${API}/admissions/my`, { headers: authHeaders() });
+    const data = await res.json();
+
+    document.getElementById('appLoading').style.display = 'none';
+    document.getElementById('appContent').style.display = 'block';
+
+    if (!data.success) {
+      document.getElementById('appContent').innerHTML = `
+        <div class="empty">
+          <div class="icon">📝</div>
+          <h4>No Application Yet</h4>
+          <p>You haven't submitted an admission application yet.<br>
+          <a href="/#form-section" style="color:var(--green);font-weight:600">Click here to apply →</a></p>
+        </div>`;
+      return;
+    }
+
+    const adm = data.data;
+    const repliesHtml = adm.replies && adm.replies.length > 0
+      ? adm.replies.map(r => `
+        <div class="reply">
+          <div class="reply-meta">
+            <span>From: <strong>${r.sentBy}</strong></span>
+            <span>${fmtDate(r.sentAt)} ${r.emailSent ? '<span class="email-badge">✉ Email sent</span>' : ''}</span>
+          </div>
+          <div class="reply-text">${r.message.replace(/\n/g,'<br>')}</div>
+        </div>`).join('')
+      : `<div class="empty" style="padding:1.5rem"><div class="icon" style="font-size:2rem">💬</div><p>No replies yet. We will respond soon.</p></div>`;
+
+    document.getElementById('appContent').innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+          <div>
+            <h3 style="margin-bottom:4px">Application Status</h3>
+            <code style="font-size:0.85rem;color:var(--green);font-weight:700">${adm.applicationId}</code>
+          </div>
+          <span class="status ${statusClass(adm.status)}">${adm.status}</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Student Name</label><span>${adm.studentName}</span></div>
+          <div class="info-item"><label>Father's Name</label><span>${adm.fatherName}</span></div>
+          <div class="info-item"><label>Class Applied For</label><span>${adm.classApplying}</span></div>
+          <div class="info-item"><label>Gender</label><span>${adm.gender}</span></div>
+          <div class="info-item"><label>Contact</label><span>${adm.contactNumber}</span></div>
+          <div class="info-item"><label>Submitted On</label><span>${fmtDate(adm.createdAt)}</span></div>
+        </div>
+        ${adm.adminNotes ? `<div style="margin-top:1rem;padding:1rem;background:var(--gold-light);border-radius:8px;border-left:3px solid var(--gold)"><strong>Admin Note:</strong> ${adm.adminNotes}</div>` : ''}
+      </div>
+      <div class="card">
+        <h3>📨 Messages from Administration (${adm.replies ? adm.replies.length : 0})</h3>
+        ${repliesHtml}
+      </div>`;
+  } catch (err) {
+    document.getElementById('appLoading').style.display = 'none';
+    document.getElementById('appContent').innerHTML = `<div class="empty"><div class="icon">⚠️</div><h4>Could not load application</h4><p>Please refresh the page.</p></div>`;
+  }
+}
+
+// ── Track any application ─────────────────────────────────────
+async function trackApplication() {
+  const id  = document.getElementById('trackId').value.trim();
+  const box = document.getElementById('trackResult');
+  if (!id) return;
+
+  box.innerHTML = '<p style="color:#6b7280;font-size:.85rem">Searching...</p>';
+  try {
+    const res  = await fetch(`${API}/admissions/track/${id}`);
+    const data = await res.json();
+
+    if (!data.success) {
+      box.innerHTML = `<div class="alert error show">${data.message}</div>`;
+      return;
+    }
+    const a = data.data;
+    box.innerHTML = `
+      <div style="background:var(--gray-50);border-radius:10px;padding:1.25rem;border:1px solid var(--gray-200)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+          <strong style="color:var(--green)">${a.applicationId}</strong>
+          <span class="status ${statusClass(a.status)}">${a.status}</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item"><label>Student</label><span>${a.studentName}</span></div>
+          <div class="info-item"><label>Class</label><span>${a.classApplying}</span></div>
+          <div class="info-item"><label>Submitted</label><span>${fmtDate(a.createdAt)}</span></div>
+          <div class="info-item"><label>Replies</label><span>${a.replies ? a.replies.length : 0}</span></div>
+        </div>
+      </div>`;
+  } catch (err) {
+    box.innerHTML = `<div class="alert error show">Server error. Try again.</div>`;
+  }
+}
+
+// ── Load profile ──────────────────────────────────────────────
+async function loadProfile() {
+  try {
+    const res  = await fetch(`${API}/auth/me`, { headers: authHeaders() });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('profName').value  = data.user.fullName || '';
+      document.getElementById('profPhone').value = data.user.phone    || '';
+      document.getElementById('profEmail').value = data.user.email    || '';
+    }
+  } catch (_) {}
+}
+
+// ── Update profile ────────────────────────────────────────────
+async function updateProfile(e) {
+  e.preventDefault();
+  const btn = document.getElementById('profBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  try {
+    const res  = await fetch(`${API}/auth/me`, {
+      method: 'PUT',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        fullName: document.getElementById('profName').value,
+        phone:    document.getElementById('profPhone').value,
+      }),
+    });
+    const data = await res.json();
+    const al   = document.getElementById('profileAlert');
+    al.textContent = data.message;
+    al.className = `alert ${data.success ? 'success' : 'error'} show`;
+    setTimeout(() => al.className = 'alert', 3000);
+    if (data.success) {
+      const stored = JSON.parse(localStorage.getItem('aipms_user') || '{}');
+      stored.fullName = data.user.fullName;
+      localStorage.setItem('aipms_user', JSON.stringify(stored));
+      document.getElementById('navName').textContent = data.user.fullName;
+    }
+  } catch (_) {}
+  btn.disabled = false;
+  btn.textContent = 'Update Profile';
+}
+
+// ── Change password ───────────────────────────────────────────
+async function changePassword(e) {
+  e.preventDefault();
+  const newPw = document.getElementById('newPw').value;
+  const newPw2 = document.getElementById('newPw2').value;
+  if (newPw !== newPw2) {
+    const al = document.getElementById('pwAlert');
+    al.textContent = 'Passwords do not match.';
+    al.className = 'alert error show';
+    return;
+  }
+  const btn = document.getElementById('pwBtn');
+  btn.disabled = true;
+  btn.textContent = 'Changing...';
+  try {
+    const res  = await fetch(`${API}/auth/change-password`, {
+      method: 'PUT',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        currentPassword: document.getElementById('curPw').value,
+        newPassword:     newPw,
+      }),
+    });
+    const data = await res.json();
+    const al   = document.getElementById('pwAlert');
+    al.textContent = data.message;
+    al.className = `alert ${data.success ? 'success' : 'error'} show`;
+    if (data.success) document.getElementById('pwForm').reset();
+    setTimeout(() => al.className = 'alert', 4000);
+  } catch (_) {}
+  btn.disabled = false;
+  btn.textContent = 'Change Password';
+}
+
+// Init
+loadApplication();
+loadProfile();
+</script>
+</body>
+</html>
